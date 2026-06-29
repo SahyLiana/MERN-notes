@@ -2,6 +2,7 @@ import express from "express";
 import notesRoutes from "./routes/notes.route.js";
 import { connectDB } from "./config/db.js";
 import ratelimiter from "./middleware/ratelimiter.js";
+import cors from "cors";
 
 import dotenv from "dotenv";
 
@@ -11,6 +12,11 @@ const app = express();
 const PORT = process.env.PORT || 5001;
 
 //middleware
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+  }),
+);
 app.use(express.json()); // this will parse the JSON bodies: req.body
 app.use(ratelimiter);
 

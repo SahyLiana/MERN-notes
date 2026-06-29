@@ -48,8 +48,7 @@ export const updateNote = async (req, res) => {
 
 export const deleteNote = async (req, res) => {
   try {
-    const deletedNote = await Note;
-    findByIdAndDelete(req.params.id);
+    const deletedNote = await Note.findByIdAndDelete(req.params.id);
     if (!deletedNote) {
       return res.status(404).json({ message: "Note not found" });
     }
